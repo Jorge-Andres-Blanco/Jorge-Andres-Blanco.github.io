@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jorge A. Blanco — Machine Learning, Data Science &amp; Applied Physics</title>
+  <meta name="description" content="Portfolio of Jorge A. Blanco — Machine Learning, Data Science, Process Automation, and Applied Physics projects.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <div class="hero-top">
+        <span class="eyebrow">Portfolio</span>
+        <span class="location-pill">Costa Rica · Munich · Rennes · Grenoble</span>
+      </div>
+      <h1>Jorge A. Blanco</h1>
+      <p class="subtitle">Machine Learning, Data Science &amp; Applied Physics</p>
+      <p class="bio">
+        Physics graduate (University of Costa Rica) with an M.Sc. in Materials Science (MaMaSELF — TUM, LMU Munich, University of Rennes) and Machine Learning Engineering experience at the European Synchrotron Radiation Facility (ESRF). Focused on predictive modeling, closed-loop process automation, and data-driven analysis.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://linkedin.com/in/jorgeabv" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a class="btn btn-secondary" href="https://github.com/Jorge-Andres-Blanco" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="btn btn-secondary" href="mailto:jorgeandresbv1@gmail.com">jorgeandresbv1@gmail.com</a>
+      </div>
+    </div>
+  </header>
+
+  <nav class="project-nav" aria-label="Featured projects navigation">
+    <div class="container project-nav-inner">
+      <span class="nav-label">Projects:</span>
+      <a href="#esrf">1. ESRF Graphene</a>
+      <a href="#cyclistic">2. Cyclistic</a>
+      <a href="#quantum-walk">3. Quantum Walk</a>
+      <a href="#fourier">4. Fourier &amp; GOES</a>
+      <a href="#ode">5. ODEs</a>
+    </div>
+  </nav>
+
+  <main class="container projects-list">
+    <!-- 1. ESRF -->
+    <article id="esrf" class="project-card project-featured">
+      <div class="project-header">
+        <div>
+          <span class="project-badge">ESRF · Master's Thesis &amp; ML Internship · Feb – Aug 2026</span>
+          <h2>Autonomous Control of CVD Graphene Growth</h2>
+        </div>
+        <span class="project-rank">01</span>
+      </div>
+
+      <div class="media-panel">
+        <div class="video-toolbar">
+          <span class="video-caption-label">Online Closed-Loop Control Replays</span>
+          <div class="video-switcher" role="group" aria-label="Select ESRF validation replay">
+            <button type="button" class="switch-btn active" data-video="assets/media/esrf_run1.mp4" data-poster="assets/media/esrf_run1_poster.jpg">Run 1 (15:27)</button>
+            <button type="button" class="switch-btn" data-video="assets/media/esrf_run2.mp4" data-poster="assets/media/esrf_run2_poster.jpg">Run 2 (16:45)</button>
+          </div>
+        </div>
+        <div class="video-frame">
+          <video id="esrf-video" autoplay loop muted playsinline controls poster="assets/media/esrf_run1_poster.jpg">
+            <source src="assets/media/esrf_run1.mp4" type="video/mp4">
+            Your browser does not support HTML5 video playback.
+          </video>
+        </div>
+        <p class="media-note">
+          Live replay comparing the current in-situ microscopy state, target graphene morphology, predicted planning loss per CH&#8324; flow rate, and applied methane flow over time.
+        </p>
+      </div>
+
+      <div class="project-body">
+        <p>
+          Built an autonomous closed-loop control system in Python for the LMCat chemical vapor deposition (CVD) graphene-growth reactor at ESRF (ID10-SURF), reducing manual operator intervention. Using a world-model approach (<code>DINO-WM</code>), the pipeline synchronizes in-situ optical microscopy frames with methane (CH&#8324;) gas-flow sensor readings via ESRF data and control APIs.
+        </p>
+        <p>
+          A DINOv2 Vision Transformer encodes microscopy images into 384-D embeddings paired with gas-flow readings and fed into a PyTorch MLP ensemble transition model. An action planner searches candidate CH&#8324; flow sequences that minimize latent distance to a target morphology, complemented by an uncertainty-maximizing active learning mode for exploration.
+        </p>
+      </div>
+
+      <ul class="tag-list">
+        <li>Python</li>
+        <li>PyTorch</li>
+        <li>DINOv2</li>
+        <li>World Models (DINO-WM)</li>
+        <li>Closed-Loop Control</li>
+        <li>Active Learning</li>
+      </ul>
+
+      <div class="project-links">
+        <a class="btn btn-primary" href="https://github.com/Jorge-Andres-Blanco/automated_graphene_growth" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+        <a class="btn btn-secondary" href="https://drive.google.com/file/d/1t-1K0I0YmDBly6_LxwnGCdHWXbBvVnaB/view" target="_blank" rel="noopener noreferrer">Drive Replay 1</a>
+        <a class="btn btn-secondary" href="https://drive.google.com/file/d/1_miYcDws-A6sfeLFKszAiX0Q6PMXC2HN/view" target="_blank" rel="noopener noreferrer">Drive Replay 2</a>
+      </div>
+    </article>
+
+    <!-- 2. Cyclistic -->
+    <article id="cyclistic" class="project-card">
+      <div class="project-header">
+        <div>
+          <span class="project-badge">Data Analytics Case Study · Nov 2023</span>
+          <h2>Cyclistic Bike-Share Analysis</h2>
+        </div>
+        <span class="project-rank">02</span>
+      </div>
+
+      <div class="media-panel">
+        <div class="embed-toolbar">
+          <span class="video-caption-label">Tableau Public Dashboard</span>
+          <div class="embed-controls">
+            <div class="video-switcher" role="group" aria-label="Select Cyclistic view mode">
+              <button type="button" class="switch-btn cyclistic-switch-btn active" data-mode="preview">Dashboard Preview</button>
+              <button type="button" class="switch-btn cyclistic-switch-btn" data-mode="live">Interactive Tableau</button>
+            </div>
+            <a class="inline-link" href="https://public.tableau.com/app/profile/jorge.blanco.v.squez/viz/cyclist_distribution_google_certificate/Dashboard1" target="_blank" rel="noopener noreferrer">Open Fullscreen in Tableau &rarr;</a>
+          </div>
+        </div>
+        <div id="cyclistic-preview" class="image-panel-inner">
+          <button type="button" class="zoom-trigger" data-img="assets/images/cyclistic_dashboard_preview.png" data-caption="Tableau density dashboard comparing weekend trip-start locations in Chicago for annual members vs. casual riders.">
+            <img src="assets/images/cyclistic_dashboard_preview.png" alt="Tableau density dashboard comparing Chicago bike-share trip starts for Members versus Casuals" loading="lazy">
+            <span class="zoom-hint">Click to enlarge</span>
+          </button>
+        </div>
+        <div id="cyclistic-live" class="tableau-frame-wrap" hidden>
+          <iframe
+            id="tableau-iframe"
+            data-src="https://public.tableau.com/views/cyclist_distribution_google_certificate/Dashboard1?:embed=y&:showVizHome=no&:toolbar=yes"
+            title="Cyclistic Bike-Share Interactive Tableau Dashboard"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <p class="media-note">
+          Density map of trip start locations across Chicago by membership type. Switch to <strong>Interactive Tableau</strong> or open fullscreen to filter by month and day of week.
+        </p>
+      </div>
+
+      <div class="project-body">
+        <p>
+          Built an end-to-end R ETL and data-cleaning workflow consolidating 12 monthly CSVs (5.7 million trips, Aug 2022 – Jul 2023) of Chicago Divvy bike-share data. Cleaned data types, filtered invalid coordinates and rides under one minute, and engineered ride duration features to compare annual members with casual riders.
+        </p>
+        <p>
+          Analysis revealed that casual rides last ~68% longer on average (20.8 vs. 12.4 min; median 12.2 vs. 8.8 min), peak on weekends, and show an ~10&times; summer seasonal swing compared to ~3&times; for members. Mapped station-level patterns in Tableau to recommend targeted June–September weekend membership promotions at high-casual stations such as Streeter Dr &amp; Grand Ave.
+        </p>
+      </div>
+
+      <ul class="tag-list">
+        <li>R</li>
+        <li>ETL &amp; Data Cleaning</li>
+        <li>Tableau</li>
+        <li>Exploratory Analysis</li>
+        <li>Segmentation</li>
+      </ul>
+
+      <div class="project-links">
+        <a class="btn btn-primary" href="https://public.tableau.com/app/profile/jorge.blanco.v.squez/viz/cyclist_distribution_google_certificate/Dashboard1" target="_blank" rel="noopener noreferrer">Open Interactive Dashboard</a>
+        <a class="btn btn-secondary" href="case_study_1/Case_study_1_report.pdf" target="_blank" rel="noopener noreferrer">Report (PDF)</a>
+        <a class="btn btn-secondary" href="case_study_1/compiled_r_notebook.html" target="_blank" rel="noopener noreferrer">Compiled R Notebook</a>
+        <a class="btn btn-secondary" href="https://github.com/Jorge-Andres-Blanco/Jorge-Andres-Blanco.github.io/tree/main/case_study_1" target="_blank" rel="noopener noreferrer">Source Files</a>
+      </div>
+    </article>
+
+    <!-- 3. Quantum Random Walk -->
+    <article id="quantum-walk" class="project-card">
+      <div class="project-header">
+        <div>
+          <span class="project-badge">University of Costa Rica · Quantum Optics Simulation · 2023</span>
+          <h2>Quantum Random Walk in Nonlinear Waveguide Arrays</h2>
+        </div>
+        <span class="project-rank">03</span>
+      </div>
+
+      <div class="media-panel image-panel">
+        <button type="button" class="zoom-trigger" data-img="assets/images/wga_quantum_walk.png" data-caption="Mode occupation probability as a function of normalized propagation distance C₀z across 9 waveguides.">
+          <img src="assets/images/wga_quantum_walk.png" alt="Mode occupation probability as a function of normalized propagation distance C0*z across 9 waveguides" loading="lazy">
+          <span class="zoom-hint">Click to enlarge</span>
+        </button>
+      </div>
+
+      <div class="project-body">
+        <p>
+          Simulated the evolution of quantum states of light propagating through coupled arrays of nonlinear waveguides (WGAs) in Python using QuTiP. Modeled spontaneous parametric down-conversion (SPDC) together with nearest-neighbor evanescent coupling in the low-intensity regime.
+        </p>
+        <p>
+          Visualized light propagation across multi-waveguide lattices (<code>N = 9</code> modes), quantum random walk spread, and two-photon output correlation matrices (&Gamma;<sub>q,r</sub>), studying how normally distributed coupling disorder (&sigma;) affects spatial propagation and localization.
+        </p>
+      </div>
+
+      <ul class="tag-list">
+        <li>Python</li>
+        <li>QuTiP</li>
+        <li>NumPy / Pandas</li>
+        <li>Quantum Optics</li>
+        <li>Numerical Simulation</li>
+      </ul>
+
+      <div class="project-links">
+        <a class="btn btn-primary" href="https://github.com/Jorge-Andres-Blanco/Exotic-states-of-light-and-quantum-correlations-in-nonlinewar-waveguide-arrays-EARG/tree/main/Quantum-random-walk" target="_blank" rel="noopener noreferrer">Quantum Walk Code</a>
+        <a class="btn btn-secondary" href="https://github.com/Jorge-Andres-Blanco/Exotic-states-of-light-and-quantum-correlations-in-nonlinewar-waveguide-arrays-EARG" target="_blank" rel="noopener noreferrer">Full Waveguide Repository</a>
+      </div>
+    </article>
+
+    <!-- 4. Fourier Analysis -->
+    <article id="fourier" class="project-card">
+      <div class="project-header">
+        <div>
+          <span class="project-badge">Signal Processing · Python</span>
+          <h2>Fourier Analysis of Signals (GOES Magnetometer)</h2>
+        </div>
+        <span class="project-rank">04</span>
+      </div>
+
+      <div class="media-panel image-panel">
+        <button type="button" class="zoom-trigger" data-img="assets/images/fourier_goes.png" data-caption="Noisy signal (top) and recovered signal after Fourier-domain frequency filtering (bottom).">
+          <img src="assets/images/fourier_goes.png" alt="Comparison of noisy synthetic signal and denoised signal reconstructed via Fourier frequency filtering" loading="lazy">
+          <span class="zoom-hint">Click to enlarge</span>
+        </button>
+      </div>
+
+      <div class="project-body">
+        <p>
+          Implemented Discrete and Fast Fourier Transform (FFT) workflows in Python to decompose complex time-series signals into dominant frequency components and filter out high-frequency noise before reconstructing clean waveforms.
+        </p>
+        <p>
+          Applied the spectral analysis pipeline to 7 days of real-world geomagnetic field measurements from the GOES satellite magnetometer, isolating the dominant ~24-hour periodicity and linking it to solar particle interactions.
+        </p>
+      </div>
+
+      <ul class="tag-list">
+        <li>Python</li>
+        <li>NumPy / SciPy FFT</li>
+        <li>Signal Processing</li>
+        <li>Noise Filtering</li>
+        <li>Time-Series Analysis</li>
+      </ul>
+
+      <div class="project-links">
+        <a class="btn btn-primary" href="https://github.com/Jorge-Andres-Blanco/Jorge-Andres-Blanco.github.io/blob/main/fourier_analysis/fourier_summary.ipynb" target="_blank" rel="noopener noreferrer">Jupyter Notebook</a>
+      </div>
+    </article>
+
+    <!-- 5. Solving ODEs -->
+    <article id="ode" class="project-card">
+      <div class="project-header">
+        <div>
+          <span class="project-badge">Scientific Computing · Python</span>
+          <h2>Numerical Solutions of Ordinary Differential Equations</h2>
+        </div>
+        <span class="project-rank">05</span>
+      </div>
+
+      <div class="media-panel image-panel">
+        <button type="button" class="zoom-trigger" data-img="assets/images/ode_trajectories.png" data-caption="Simulated trajectory of a damped elastic pendulum over the first 10 seconds.">
+          <img src="assets/images/ode_trajectories.png" alt="Numerical trajectory of a damped elastic pendulum over the first 10 seconds" loading="lazy">
+          <span class="zoom-hint">Click to enlarge</span>
+        </button>
+      </div>
+
+      <div class="project-body">
+        <p>
+          Solved coupled systems of ordinary differential equations numerically using <code>scipy.integrate</code> in Python to simulate particle trajectories under conservative and non-conservative forces—progressing from 2D projectile motion in spatially varying wind fields to a damped elastic pendulum.
+        </p>
+        <p>
+          Visualized phase-space attractors and benchmarked numerical integration errors against analytical projectile expressions across initial launch velocities and angles.
+        </p>
+      </div>
+
+      <ul class="tag-list">
+        <li>Python</li>
+        <li>SciPy (integrate)</li>
+        <li>NumPy</li>
+        <li>Matplotlib</li>
+        <li>Numerical Methods</li>
+      </ul>
+
+      <div class="project-links">
+        <a class="btn btn-primary" href="https://github.com/Jorge-Andres-Blanco/Jorge-Andres-Blanco.github.io/blob/main/solving_ODE/solving_some_ODEs.ipynb" target="_blank" rel="noopener noreferrer">Jupyter Notebook</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Jorge A. Blanco · Costa Rica</span>
+      <div class="footer-links">
+        <a href="https://linkedin.com/in/jorgeabv" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/Jorge-Andres-Blanco" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="mailto:jorgeandresbv1@gmail.com">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Enlarged project figure">
+    <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Close image preview">&times;</button>
+    <figure class="lightbox-content">
+      <img id="lightbox-img" src="" alt="">
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+  </div>
+
+  <script src="assets/main.js"></script>
+</body>
+</html>
